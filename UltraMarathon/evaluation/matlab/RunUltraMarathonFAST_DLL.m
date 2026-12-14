@@ -28,6 +28,7 @@ n_t         = length(time);                             % [-]           number o
 m           = 4;                                        % [-]           Woehler Exponent for steel
 N_REF       = 2e6/(20*8760)*12;                         % [-]           fraction of 2e6 in 20 years for 12 h
 IdxEval     = time >= 100;                              % [-]           evaluated time steps (start-up transient of FAST excluded)
+ShearExponent = 0.2;                                    % [-]           power-law exponent of the vertical wind shear in FAST
 
 %% team DLLs (please add here the DLLs and headers of the team): as example, the baseline DLLs with the simple LDP and feedforward controller
 
@@ -43,7 +44,7 @@ loadlibrary(ControllerDLL,ControllerHeader,'alias','TeamController');
 %% simulation feedback only (should not be changed)
 
 % prepare FAST model (used for feedback only and lidar-assisted)
-PrepareFASTModel('SimulationResults_FASTModel',time,v_0,x_0);
+PrepareFASTModel('SimulationResults_FASTModel',time,v_0,x_0,ShearExponent);
 
 % allocation and initialization
 y_FB        = NaN(n_t,4);

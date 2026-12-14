@@ -4,19 +4,21 @@
 % - FAST:       simulation time and text output at the time step of the data
 % - ElastoDyn:  initial conditions from SLOW, output of the tower base moment
 % - ServoDyn:   FASTBridge.dll
-% - InflowWind: uniform wind file from v_0 (no shear)
+% - InflowWind: uniform wind file from v_0 with power-law shear
 % ------------
 % Input:
 % - ModelFolder     folder for the prepared model
 % - time            [s]     time of the data (equidistant, starting at 0)
-% - v_0             [m/s]   rotor effective wind speed
+% - v_0             [m/s]   rotor effective wind speed (used as wind speed
+%                           at the reference height RefHt = 90 m)
 % - x_0             initial SLOW states [rotor speed [rad/s], tower top
 %                   displacement [m], tower top speed [m/s], pitch angle
 %                   [rad], pitch rate [rad/s]]
+% - ShearExponent   [-]     power-law exponent of the vertical shear (0: no shear)
 % ------------
 % Output: none (files in ModelFolder)
 % ----------------------------------
-function PrepareFASTModel(ModelFolder,time,v_0,x_0)
+function PrepareFASTModel(ModelFolder,time,v_0,x_0,ShearExponent)
 
 % template and bridge
 MatlabFolder    = fileparts(mfilename('fullpath'));
@@ -49,8 +51,8 @@ SetValue(IW,'WindType',     '2');
 SetValue(IW,'Filename',     '"Wind.wnd"');
 fid             = fopen(fullfile(ModelFolder,'Wind.wnd'),'w');
 % columns: time, wind speed, direction, vertical speed, horizontal shear,
-% vertical shear, linear vertical shear, gust speed
-fprintf(fid,'%.4f %.6f 0 0 0 0 0 0\n',[time(:),v_0(:)]');
+% vertical shear (power-law exponent), linear vertical shear, gust speed
+fprintf(fid,'%.4f %.6f 0 0 0 %.10g 0 0\n',[time(:),v_0(:),repmat(ShearExponent,numel(time),1)]');
 fclose(fid);
 
 end
