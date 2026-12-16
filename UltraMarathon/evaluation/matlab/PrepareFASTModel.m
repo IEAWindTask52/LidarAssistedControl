@@ -45,6 +45,10 @@ ReplaceInFile(ED,'(OutList[^\r\n]*)(\r?\n)','$1$2"TwrBsMyt"$2');
 % ServoDyn: bridge to MATLAB/Python
 SetValue(SD,'DLL_FileName', '"FASTBridge.dll"');
 SetValue(SD,'DLL_InFile',   '"FASTBridge.IN"');
+SetValue(SD,'TPitManS(1)',  sprintf('%.10g',time(end)+1));
+SetValue(SD,'TPitManS(2)',  sprintf('%.10g',time(end)+1));
+SetValue(SD,'TPitManS(3)',  sprintf('%.10g',time(end)+1));
+SetValue(SD,'TimGenOf',     sprintf('%.10g',time(end)+1));
 
 % InflowWind: uniform wind file (the first Filename is the one for WindType = 2)
 SetValue(IW,'WindType',     '2');
